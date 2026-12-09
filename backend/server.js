@@ -1,14 +1,14 @@
-const dns = require('dns');
+const dns = require("dns");
 
 // Google DNS use karo
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-const express = require('express');
-const dotenv = require('dotenv');
-const cors = require('cors');
-const path = require('path');
-const connectDB = require('./config/db');
-const errorHandler = require('./middleware/errorHandler');
+const express = require("express");
+const dotenv = require("dotenv");
+const cors = require("cors");
+const path = require("path");
+const connectDB = require("./config/db");
+const errorHandler = require("./middleware/errorHandler");
 
 // Load env vars
 dotenv.config();
@@ -19,38 +19,45 @@ connectDB();
 const app = express();
 
 // ─── Middleware ───────────────────────────────────────────────
-app.use(cors({
-  origin: 'http://localhost:5173', // React frontend URL
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://job-portal-p0fhe84zd-lakshay-khanna.vercel.app",
+    ], // React frontend URL
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve uploaded resumes as static files
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // ─── Routes ──────────────────────────────────────────────────
-app.use('/api/auth',          require('./routes/authRoutes'));
-app.use('/api/jobs',          require('./routes/jobRoutes'));
-app.use('/api/applications',  require('./routes/applicationRoutes'));
-app.use('/api/interviews',    require('./routes/interviewRoutes'));
-app.use('/api/student',       require('./routes/studentRoutes'));
-app.use('/api/recruiter',     require('./routes/recruiterRoutes'));
-app.use('/api/admin',         require('./routes/adminRoutes'));
-app.use('/api/notifications', require('./routes/notificationRoutes'));
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/jobs", require("./routes/jobRoutes"));
+app.use("/api/applications", require("./routes/applicationRoutes"));
+app.use("/api/interviews", require("./routes/interviewRoutes"));
+app.use("/api/student", require("./routes/studentRoutes"));
+app.use("/api/recruiter", require("./routes/recruiterRoutes"));
+app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/notifications", require("./routes/notificationRoutes"));
 
 // ─── Health Check ─────────────────────────────────────────────
-app.get('/api/health', (req, res) => {
+app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
-    message: '✅ CareerBridge API is running',
+    message: "✅ CareerBridge API is running",
     timestamp: new Date().toISOString(),
   });
 });
 
 // ─── 404 Handler ──────────────────────────────────────────────
 app.use((req, res) => {
-  res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
+  res
+    .status(404)
+    .json({ success: false, message: `Route ${req.originalUrl} not found` });
 });
 
 // ─── Global Error Handler ─────────────────────────────────────
